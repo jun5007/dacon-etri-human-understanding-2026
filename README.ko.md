@@ -1,0 +1,93 @@
+# DACON ETRI 휴먼이해 챌린지
+
+[English](./README.md) | **한국어**
+
+> **PORTFOLIO_REFACTORED_VERSION** — 남아 있는 프로젝트 파일을 바탕으로
+> 공개와 재현성 검토를 위해 정리한 버전입니다. 실제 대회 제출 코드와 다를
+> 수 있으며, 두 리더보드 점수를 생성한 코드라는 증거는 아닙니다.
+
+## 프로젝트 개요
+
+- **프로젝트 유형:** 개인 참가 대회 프로젝트
+- **상태:** Leaderboard completed
+- **Public Leaderboard:** 1st / 0.50143
+- **Final Private Leaderboard:** 118th / 0.59183
+
+대회 프로젝트이며 논문이 아닙니다. Public과 Final Private 기록을 분리해
+표시합니다.
+
+## 데이터 출처
+
+DACON 공식 대회 데이터입니다. 원본 데이터, 제출 파일, 모델 바이너리와 대회
+문서는 포함하지 않습니다.
+
+## 방법론
+
+공개 코드는 feature 생성, 전처리, subject-aware forward validation, target별
+LightGBM 학습, 선택적 calibration과 inference를 나눈 모듈형
+파이프라인입니다. 남아 있는 프로젝트 파일을 검토한 뒤 공개 재현용으로 가장
+적합한 후보를 선정했습니다.
+
+## 나의 기여
+
+개인 참가 프로젝트로 모델 실험, 검증 방식 선택, 제출 모델 선택과 대회 후 분석을
+이석준이 수행했습니다.
+
+## 공개 자료
+
+- 모듈형 코드 (`feature_builder.py`, `preprocess.py`, `train.py`,
+  `inference.py`)
+- 설정 파일과 import 기반 환경 목록
+- 데이터 스키마, 실험 요약, 회고
+
+## 실행 순서
+
+Python **3.10 이상**이 필요합니다. 저장소 루트에서 다음 명령을 실행합니다.
+
+```bash
+python -m pip install -r requirements.txt
+python src/preprocess.py --config config.yaml --data-dir data
+python src/train.py --config config.yaml --data-dir data
+python src/inference.py --config config.yaml --data-dir data
+```
+
+학습·제출 key가 모두 feature cache에 포함되도록 전처리를 먼저 실행합니다.
+학습과 추론 코드도 cache를 재사용하기 전에 key 포함 여부를 확인합니다.
+
+## 재현 상태
+
+`PARTIAL_REPRODUCTION`. 대회 데이터가 없고, 이 모듈형 코드가 두 리더보드
+점수를 재현한다는 검증도 아직 없습니다. 문법 검사는 통과했지만 공식 데이터로
+공개 버전을 처음부터 끝까지 clean run한 상태는 아닙니다.
+
+## 한계
+
+Public 최고 모델, 실제 최종 제출 모델, 공개 재현용 코드는 서로 다를 수 있습니다.
+Public–Private 차이의 원인을 하나로 확정할 수 없습니다. Public 피드백에 간접적으로
+맞춰졌을 가능성과 로컬 검증 불일치는 가능한 설명일 뿐입니다.
+
+## 배운 점
+
+Public 순위와 일반화 성능은 다른 목표임을 배웠습니다. 다음 대회에서는 처음부터
+검증 방식을 고정하고 fold·seed별 변동, 실험 이력, Local–Public 차이를 기록하며,
+리더보드 피드백만이 아니라 사전에 정한 기준으로 최종 제출을 선택할 계획입니다.
+전체 회고는 [`reports/retrospective.md`](./reports/retrospective.md)에 정리했습니다.
+
+## 발표자료
+
+확인된 최종 발표자료는 없습니다. 이 대회에서 논문을 작성하거나 제출하지
+않았습니다.
+
+## 저장소 구조
+
+```text
+README.md
+README.ko.md
+src/                     # 모듈형 재현 후보
+config.yaml
+data/README.md
+data/README.ko.md         # 공식 데이터 접근 설명
+reports/experiment_summary.md
+reports/retrospective.md
+requirements.txt
+```

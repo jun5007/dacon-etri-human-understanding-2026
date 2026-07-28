@@ -1,0 +1,27 @@
+# Official competition data and derived artifacts
+data/*
+!data/README.md
+!data/README.ko.md
+outputs/
+models/
+submissions/
+*.parquet
+*.feather
+*.pkl
+*.pickle
+*.joblib
+
+# Local environments and caches
+.env
+.env.*
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,8 @@
+# Python >=3.10. Candidate environment inferred from imports; pin versions after a clean run.
+joblib
+lightgbm
+numpy
+pandas
+pyarrow
+PyYAML
+scikit-learn

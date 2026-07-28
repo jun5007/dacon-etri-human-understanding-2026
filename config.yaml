@@ -1,0 +1,48 @@
+# PORTFOLIO_REFACTORED_VERSION
+# Configuration for the reproducibility candidate, not the competition-final model.
+
+paths:
+  # 대회 재현성 검증에서는 data_dir를 "/data" 또는 "data"로 맞추면 됩니다.
+  data_dir: "data"
+  item_dir: "ch2025_data_items"
+  train_file: "ch2026_metrics_train.csv"
+  sample_submission_file: "ch2026_submission_sample.csv"
+  output_dir: "outputs"
+  feature_cache: "outputs/features.parquet"
+  model_dir: "outputs/models"
+  submission_file: "outputs/submission.csv"
+
+data:
+  key_cols: ["subject_id", "lifelog_date"]
+  target_cols: ["Q1", "Q2", "Q3", "S1", "S2", "S3", "S4"]
+
+features:
+  top_k_categories: 12
+  max_category_values: 80
+  numeric_aggs: ["mean", "std", "min", "max", "median", "sum"]
+  fill_missing_with_zero: false
+
+split:
+  valid_ratio: 0.2
+  min_valid_rows_per_subject: 1
+
+model:
+  seed: 42
+  final_train_full_when_uncalibrated: true
+  lightgbm_params:
+    objective: "binary"
+    learning_rate: 0.03
+    n_estimators: 700
+    num_leaves: 31
+    max_depth: -1
+    min_child_samples: 10
+    subsample: 0.85
+    colsample_bytree: 0.85
+    reg_alpha: 0.0
+    reg_lambda: 1.0
+    n_jobs: -1
+    verbosity: -1
+
+calibration:
+  enabled: false
+  method: "sigmoid"  # "sigmoid" 또는 "isotonic"
