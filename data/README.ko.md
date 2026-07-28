@@ -2,6 +2,8 @@
 
 # 데이터 접근
 
+대회: **DACON ETRI 휴먼이해 챌린지**
+
 상태: `SCHEMA_ONLY`, `COMPETITION_DATA_NOT_INCLUDED`
 
 공개 파이프라인은 다음 DACON 공식 데이터 구조를 기대합니다.

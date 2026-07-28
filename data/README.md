@@ -2,6 +2,8 @@
 
 # Data access
 
+Competition: **DACON ETRI Human Understanding Challenge**
+
 Status: `SCHEMA_ONLY`, `COMPETITION_DATA_NOT_INCLUDED`
 
 The public pipeline expects the official competition directory structure:

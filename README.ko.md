@@ -19,7 +19,8 @@
 ## 데이터 출처
 
 DACON 공식 대회 데이터입니다. 원본 데이터, 제출 파일, 모델 바이너리와 대회
-문서는 포함하지 않습니다.
+문서는 포함하지 않습니다. 공식 데이터의 로컬 전용 배치 구조와 이용 조건은
+[`data/README.ko.md`](./data/README.ko.md)에 정리했습니다.
 
 ## 방법론
 
@@ -39,6 +40,10 @@ LightGBM 학습, 선택적 calibration과 inference를 나눈 모듈형
   `inference.py`)
 - 설정 파일과 import 기반 환경 목록
 - 데이터 스키마, 실험 요약, 회고
+- 제3자 자료와 공개 범위 안내
+
+공개 대상으로 선정한 Notebook은 없습니다. 검토된 공개 후보는 `src/`의
+모듈형 코드입니다.
 
 ## 실행 순서
 
@@ -56,11 +61,18 @@ python src/inference.py --config config.yaml --data-dir data
 
 ## 재현 상태
 
-`PARTIAL_REPRODUCTION`. 대회 데이터가 없고, 이 모듈형 코드가 두 리더보드
-점수를 재현한다는 검증도 아직 없습니다. 문법 검사는 통과했지만 공식 데이터로
-공개 버전을 처음부터 끝까지 clean run한 상태는 아닙니다.
+- `STATICALLY_VALIDATED`: Python 문법, Import, 설정 로딩과 구조 수준
+  Smoke Check를 통과했습니다.
+- `CONDITIONAL_REPRODUCIBILITY`: 사용자가 공식 대회 데이터를 직접 확보하여
+  문서화된 로컬 전용 경로에 배치해야 합니다.
+- `FULL_RUN_NOT_VERIFIED`: 공식 데이터로 공개 버전을 처음부터 끝까지
+  clean run하지 않았고 두 리더보드 점수를 재현하는지도 검증되지 않았습니다.
 
 ## 한계
+
+`test684` 계열은 확인된 Public 최고 후보입니다. 남아 있는 과거 후보
+(`test683`, `test684`) 중 실제 최종 제출 선택은 현재 기록만으로 확정되지
+않았습니다.
 
 Public 최고 모델, 실제 최종 제출 모델, 공개 재현용 코드는 서로 다를 수 있습니다.
 Public–Private 차이의 원인을 하나로 확정할 수 없습니다. Public 피드백에 간접적으로
@@ -85,9 +97,11 @@ README.md
 README.ko.md
 src/                     # 모듈형 재현 후보
 config.yaml
+notebooks/README.md       # 공개 Notebook 미선정
 data/README.md
 data/README.ko.md         # 공식 데이터 접근 설명
 reports/experiment_summary.md
 reports/retrospective.md
 requirements.txt
+THIRD_PARTY_NOTICES.md
 ```

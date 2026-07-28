@@ -6,7 +6,8 @@ Because the Public Leaderboard rank affected the course grade, the initial objec
 to improve the Public score. After multiple model and preprocessing experiments, the
 submission reached Public 1st. Validation and model choices were then adjusted with
 Private generalization in mind; the Public rank moved to 3rd and 5th during that process,
-and the selected final submission returned to Public 1st.
+and a later candidate returned to Public 1st. The surviving records do not conclusively
+identify the exact final submission artifact.
 
 ## 2. What worked and what did not
 

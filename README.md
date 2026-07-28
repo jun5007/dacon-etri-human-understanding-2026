@@ -20,7 +20,8 @@ reported separately.
 ## Data source
 
 Official DACON competition data. Original data, submissions, model binaries, and
-competition documents are excluded.
+competition documents are excluded. See [`data/README.md`](./data/README.md) for
+the expected local-only file structure and access conditions.
 
 ## Methodology
 
@@ -40,6 +41,10 @@ and post-competition analysis were conducted by Seokjun Lee.
   `inference.py`)
 - Configuration and an import-based environment list
 - Data schema, experiment summary, and retrospective
+- Third-party and publication-scope notice
+
+No Notebook was selected for publication. The modular source under `src/` is
+the reviewed public candidate.
 
 ## Run order
 
@@ -57,16 +62,24 @@ keys. Training and inference also verify cache-key coverage before reuse.
 
 ## Reproduction status
 
-`PARTIAL_REPRODUCTION`. The competition data are not included, and the modular
-code has not been shown to reproduce either leaderboard score. The files pass
-syntax checks, but an end-to-end clean run with the official data has not been
-completed for this public version.
+- `STATICALLY_VALIDATED`: Python syntax, imports, configuration loading, and
+  structure-level smoke checks passed.
+- `CONDITIONAL_REPRODUCIBILITY`: the user must obtain the official competition
+  data and place it in the documented local-only paths.
+- `FULL_RUN_NOT_VERIFIED`: this public version has not completed an end-to-end
+  clean run with the official data and is not verified to reproduce either
+  leaderboard score.
 
 ## Limitations
 
-The Public-best candidate, actual final submission, and public reproducibility candidate
-may be different. The Public–Private gap cannot be attributed to one confirmed cause.
-Repeated Public feedback and local-validation mismatch are plausible explanations only.
+The `test684` chain is the verified Public-best candidate. The exact final
+submission selection between the remaining historical candidates (`test683`
+and `test684`) has not been conclusively verified.
+
+The Public-best candidate, actual final submission, and public reproducibility
+candidate may be different. The Public–Private gap cannot be attributed to one
+confirmed cause. Repeated Public feedback and local-validation mismatch are
+plausible explanations only.
 
 ## Lessons learned
 
@@ -88,9 +101,11 @@ README.md
 README.ko.md
 src/                     # modular reproducibility candidate
 config.yaml
+notebooks/README.md       # no Notebook selected for publication
 data/README.md
 data/README.ko.md         # official-data access only
 reports/experiment_summary.md
 reports/retrospective.md
 requirements.txt
+THIRD_PARTY_NOTICES.md
 ```

@@ -8,10 +8,11 @@
 
 ## Artifact separation
 
-- `PUBLIC_BEST_MODEL`: archived `test684` submission-generator evidence; not
-  copied because submissions are excluded.
-- `ACTUAL_FINAL_USED`: unresolved. Submission-history evidence is insufficient
-  for a definitive file-level attribution.
+- `PUBLIC_BEST_MODEL`: the `test684` chain is the verified Public-best
+  candidate. Its submission CSV is not copied because submissions are excluded.
+- `ACTUAL_FINAL_USED`: unresolved. The exact final selection between the
+  remaining historical `test683` and `test684` candidates has not been
+  conclusively verified.
 - `PRIVATE_OR_GENERALIZATION_MODEL`: no uniquely verified file was found.
 - `MOST_REPRODUCIBLE_CANDIDATE`: the modular LightGBM source in `src/`.
 

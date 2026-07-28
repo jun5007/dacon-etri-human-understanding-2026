@@ -7,9 +7,26 @@ models/
 submissions/
 *.parquet
 *.feather
+*.csv
+*.tsv
+*.zip
+*.7z
+*.tar
+*.gz
 *.pkl
 *.pickle
 *.joblib
+*.pt
+*.pth
+*.onnx
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.pptx
+*.docx
+*.hwp
+*.pdf
 
 # Local environments and caches
 .env
