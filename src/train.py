@@ -153,15 +153,17 @@ def raw_predict_proba(model, x: np.ndarray) -> np.ndarray:
     return np.clip(pred[:, 1], 1e-6, 1 - 1e-6)
 
 
-def make_calibrator(config: dict, y_valid: np.ndarray) -> IdentityCalibrator | SigmoidCalibrator | IsotonicCalibrator:
-    """설정에 맞는 확률 보정기를 만들고, 단일 클래스면 identity를 반환합니다."""
+def make_calibrator(config: dict, y_valid: np.ndarray) -> IdentityCalibrator:
+    """검증 라벨을 재사용하는 보정을 차단하고 기본적으로 identity를 반환합니다."""
     calib_cfg = config.get("calibration", {})
-    if not calib_cfg.get("enabled", False) or len(np.unique(y_valid)) < 2:
+    if not calib_cfg.get("enabled", False):
         return IdentityCalibrator()
-    method = str(calib_cfg.get("method", "sigmoid")).lower()
-    if method == "isotonic":
-        return IsotonicCalibrator()
-    return SigmoidCalibrator(seed=int(config["model"].get("seed", 42)))
+    raise ValueError(
+        "calibration.enabled=true is blocked in this portfolio refactor: "
+        "the previous path fitted a calibrator on validation labels and scored "
+        "those same rows. Enable calibration only after training-only out-of-fold "
+        "or a separate chronological calibration holdout is implemented."
+    )
 
 
 def fit_one_model(
