@@ -37,9 +37,11 @@ DACON 공식 대회 데이터입니다. 원본 데이터, 제출 파일, 모델 
 ## 방법론
 
 공개 코드는 feature 생성, 전처리, subject-aware forward validation, target별
-LightGBM 학습, 선택적 calibration과 inference를 나눈 모듈형
-파이프라인입니다. 남아 있는 프로젝트 파일을 검토한 뒤 공개 재현용으로 가장
-적합한 후보를 선정했습니다.
+LightGBM 학습과 inference를 나눈 모듈형 파이프라인입니다. 확률 calibration은
+과거 구현이 validation 정답을 보정기 학습과 성능 계산에 함께 사용했기 때문에
+현재 기본적으로 비활성화되어 있으며, `calibration.enabled: true` 설정은
+누수 방지를 위해 명시적으로 차단됩니다. Training-only out-of-fold 또는 별도
+시간 순서 calibration holdout이 구현되기 전에는 활성화하지 않습니다.
 
 ## 나의 기여
 
