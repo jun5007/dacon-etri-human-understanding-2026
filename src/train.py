@@ -173,7 +173,9 @@ def fit_one_model(
     y_valid: pd.Series,
     config: dict,
 ) -> tuple[dict, np.ndarray]:
-    """한 개 타깃에 대해 imputer, LightGBM, calibration을 학습합니다."""
+    """한 개 타깃에 대해 imputer, LightGBM, 안전한 calibration 설정을 처리합니다."""
+    # 검증 라벨 재사용 가능성은 모델 학습 이전에 fail closed로 차단합니다.
+    calibrator = make_calibrator(config, y_valid.to_numpy())
     imputer = SimpleImputer(strategy="median")
     x_train_imp = imputer.fit_transform(x_train)
     x_valid_imp = imputer.transform(x_valid)
@@ -185,7 +187,6 @@ def fit_one_model(
         model.fit(x_train_imp, y_train)
 
     valid_pred = raw_predict_proba(model, x_valid_imp)
-    calibrator = make_calibrator(config, y_valid.to_numpy())
     calibrator.fit(valid_pred, y_valid.to_numpy())
     valid_pred = calibrator.predict(valid_pred)
     return {"imputer": imputer, "model": model, "calibrator": calibrator}, valid_pred
