@@ -1,5 +1,9 @@
 # DACON ETRI Human Understanding Challenge
 
+[Portfolio / 포트폴리오](https://jun5007.github.io/ko/) · [GitHub profile](https://github.com/jun5007) · [DACON 대회](https://dacon.io/competitions/official/236690/overview/) · [공식 리더보드](https://dacon.io/competitions/official/236690/leaderboard) · [DACON 프로필](https://dacon.io/myprofile/538894/competition)
+
+**Quick links / 빠른 탐색:** [Evidence](#evidence-at-a-glance) · [Method](#methodology) · [Run](#run-order) · [Limitations](#limitations)
+
 **English** | [한국어](./README.ko.md)
 
 > **PORTFOLIO_REFACTORED_VERSION** — This repository is a
@@ -11,7 +15,7 @@
 
 | Claim | Evidence and boundary |
 |---|---|
-| Competition outcome | Public **1st / 0.50143**; Final Private **118th / 0.59183** on the [official leaderboard](https://www.dacon.io/competitions/official/236690/leaderboard) |
+| Competition outcome | Public **1st / 0.50143**; Final Private **118th / 409 · 0.59183** on the [official leaderboard](https://www.dacon.io/competitions/official/236690/leaderboard) |
 | Public code | A reviewed, modular **portfolio refactor**, not the confirmed final-submission code |
 | Repeatable here | Syntax, imports, configuration loading, and structural smoke checks |
 | Not established here | An end-to-end official-data run or reproduction of either leaderboard score |
@@ -24,7 +28,8 @@ Start with the [experiment summary](./reports/experiment_summary.md) and [retros
 - **Project type:** Individual competition project
 - **Project status:** Leaderboard completed
 - **Public Leaderboard:** 1st / 0.50143
-- **Final Private Leaderboard:** 118th / 0.59183
+- **Final Private Leaderboard:** 118th / 409 · 0.59183
+- **Submission records:** 195 (official account records, checked 2026-12-25)
 
 This is a competition project, not a publication. Public and Final Private records are
 reported separately.
