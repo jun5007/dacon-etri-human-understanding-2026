@@ -2,6 +2,8 @@
 
 # 데이터 접근
 
+공식 페이지: [데이터](https://dacon.io/competitions/official/236690/data) · [평가 기준](https://dacon.io/competitions/official/236690/overview/evaluation) · [리더보드](https://dacon.io/competitions/official/236690/leaderboard)
+
 대회: **DACON ETRI 휴먼이해 챌린지**
 
 상태: `SCHEMA_ONLY`, `COMPETITION_DATA_NOT_INCLUDED`

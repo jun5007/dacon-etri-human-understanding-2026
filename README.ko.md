@@ -21,6 +21,7 @@
 ## 프로젝트 개요
 
 - **공식 대회명:** [제 5회 ETRI 휴먼이해 인공지능 논문경진대회](https://dacon.io/competitions/official/236690/overview/) (DACON, 2026.04.20 ~ 2026.06.26)
+- **평가 기준:** Average Log-Loss(낮을수록 좋음). Public은 테스트 데이터의 44%, Private은 전체로 계산 ([공식 설명](https://dacon.io/competitions/official/236690/overview/evaluation), [데이터](https://dacon.io/competitions/official/236690/data))
 - **프로젝트 유형:** 개인 참가 대회 프로젝트
 - **상태:** Leaderboard completed
 - **Public Leaderboard:** 1st / 0.50143

@@ -2,6 +2,8 @@
 
 # Data access
 
+Official pages: [data](https://dacon.io/competitions/official/236690/data) · [evaluation](https://dacon.io/competitions/official/236690/overview/evaluation) · [leaderboard](https://dacon.io/competitions/official/236690/leaderboard)
+
 Competition: **DACON ETRI Human Understanding Challenge**
 
 Status: `SCHEMA_ONLY`, `COMPETITION_DATA_NOT_INCLUDED`

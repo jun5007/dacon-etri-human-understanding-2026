@@ -1,6 +1,6 @@
 # DACON ETRI Human Understanding Challenge
 
-[Portfolio / 포트폴리오](https://jun5007.github.io/ko/) · [GitHub profile](https://github.com/jun5007) · [DACON 대회](https://dacon.io/competitions/official/236690/overview/) · [공식 리더보드](https://dacon.io/competitions/official/236690/leaderboard) · [DACON 프로필](https://dacon.io/myprofile/538894/competition)
+[Portfolio / 포트폴리오](https://jun5007.github.io/ko/) · [GitHub profile](https://github.com/jun5007) · [DACON 대회](https://dacon.io/competitions/official/236690/overview/) · [데이터](https://dacon.io/competitions/official/236690/data) · [평가 기준](https://dacon.io/competitions/official/236690/overview/evaluation) · [공식 리더보드](https://dacon.io/competitions/official/236690/leaderboard) · [DACON 프로필](https://dacon.io/myprofile/538894/competition)
 
 **Quick links / 빠른 탐색:** [Evidence](#evidence-at-a-glance) · [Method](#methodology) · [Run](#run-order) · [Limitations](#limitations)
 
@@ -26,6 +26,7 @@ Start with the [experiment summary](./reports/experiment_summary.md) and [retros
 ## Project overview
 
 - **Official competition name:** 제 5회 ETRI 휴먼이해 인공지능 논문경진대회 (DACON, 2026.04.20 ~ 2026.06.26)
+- **Metric:** Average Log-Loss, lower is better; Public uses 44% of the test data and Private uses all of it ([official evaluation page](https://dacon.io/competitions/official/236690/overview/evaluation))
 - **Project type:** Individual competition project
 - **Project status:** Leaderboard completed
 - **Public Leaderboard:** 1st / 0.50143
