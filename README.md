@@ -25,6 +25,7 @@ Start with the [experiment summary](./reports/experiment_summary.md) and [retros
 
 ## Project overview
 
+- **Official competition name:** 제 5회 ETRI 휴먼이해 인공지능 논문경진대회 (DACON, 2026.04.20 ~ 2026.06.26)
 - **Project type:** Individual competition project
 - **Project status:** Leaderboard completed
 - **Public Leaderboard:** 1st / 0.50143

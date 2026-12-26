@@ -10,7 +10,7 @@
 
 | 주장 | 근거와 한계 |
 |---|---|
-| 대회 결과 | [공식 리더보드](https://www.dacon.io/competitions/official/236690/leaderboard)의 Public **1위 / 0.50143**, Final Private **118위 / 0.59183** |
+| 대회 결과 | [공식 리더보드](https://www.dacon.io/competitions/official/236690/leaderboard)의 Public **1위 / 0.50143**, Final Private **118위 / 409 · 0.59183** |
 | 공개 코드 | 검토 후 정리한 **포트폴리오용 리팩터링본**이며 실제 최종 제출 코드로 확정되지 않음 |
 | 이 저장소의 검증 | 문법·import·설정 로딩과 구조 수준 smoke check |
 | 아직 입증하지 못한 것 | 공식 데이터 전체 실행과 두 리더보드 점수의 재현 |
@@ -20,10 +20,12 @@
 
 ## 프로젝트 개요
 
+- **공식 대회명:** [제 5회 ETRI 휴먼이해 인공지능 논문경진대회](https://dacon.io/competitions/official/236690/overview/) (DACON, 2026.04.20 ~ 2026.06.26)
 - **프로젝트 유형:** 개인 참가 대회 프로젝트
 - **상태:** Leaderboard completed
 - **Public Leaderboard:** 1st / 0.50143
-- **Final Private Leaderboard:** 118th / 0.59183
+- **Final Private Leaderboard:** 118th / 409 · 0.59183
+- **제출 기록:** 195회 (2026-12-25 공식 계정에서 확인)
 
 대회 프로젝트이며 논문이 아닙니다. Public과 Final Private 기록을 분리해
 표시합니다.
