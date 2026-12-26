@@ -43,9 +43,12 @@ the expected local-only file structure and access conditions.
 ## Methodology
 
 The public code is a modular LightGBM pipeline with feature construction,
-preprocessing, subject-aware forward validation, per-target training, optional
-calibration, and inference. It was selected as the most reproducible public
-candidate after reviewing the preserved project files.
+preprocessing, subject-aware forward validation, per-target training, and
+inference. Probability calibration is currently disabled because the previous
+implementation fitted the calibrator on validation labels and then scored those
+same rows. Setting `calibration.enabled: true` now fails explicitly to prevent
+validation leakage. Calibration should remain disabled until a training-only
+out-of-fold or separate chronological calibration holdout is implemented.
 
 ## My contribution
 
