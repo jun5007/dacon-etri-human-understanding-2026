@@ -19,6 +19,7 @@
 | Public code | A reviewed, modular **portfolio refactor**, not the confirmed final-submission code |
 | Repeatable here | Syntax, imports, configuration loading, and structural smoke checks |
 | Not established here | An end-to-end official-data run or reproduction of either leaderboard score |
+| How Public 1st was reached | The best candidate blended 33 earlier submissions, using their Public scores to choose the direction. It is leaderboard feedback, not a better single model |
 | Main lesson | Public rank alone did not establish unseen-split generalization |
 
 Start with the [experiment summary](./reports/experiment_summary.md) and [retrospective](./reports/retrospective.md) to see what was tested and what remains uncertain.
@@ -115,7 +116,9 @@ and `test684`) has not been conclusively verified.
 The Public-best candidate, actual final submission, and public reproducibility
 candidate may be different. The Public–Private gap cannot be attributed to one
 confirmed cause. Repeated Public feedback and local-validation mismatch are
-plausible explanations only.
+plausible explanations only. The preserved scripts show how strong that feedback
+was: the Public-best candidate weighted earlier submissions by their Public
+scores, and one experiment tried to estimate the Public labels from those scores.
 
 ## Lessons learned
 
