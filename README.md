@@ -156,3 +156,7 @@ reports/retrospective.md
 requirements.txt
 THIRD_PARTY_NOTICES.md
 ```
+
+### 입력 무결성 / Input integrity
+
+정규화한 특성명이 이미 존재하는 접미사와 충돌해도 고유한 이름을 만들고, 중복 열 이름과 잘못된 학습·제출 key를 거부합니다. 합성 테스트이며 실제 순위나 성능을 재측정하지 않습니다.

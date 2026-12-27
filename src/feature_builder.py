@@ -89,16 +89,19 @@ def clean_feature_name(name: object) -> str:
 
 def make_unique_names(names: list[str]) -> list[str]:
     """중복 컬럼명이 생기지 않도록 뒤에 번호 suffix를 붙입니다."""
-    seen: dict[str, int] = {}
+    used: set[str] = set()
+    next_suffix: dict[str, int] = {}
     unique: list[str] = []
     for name in names:
-        clean_name = clean_feature_name(name)
-        count = seen.get(clean_name, 0)
-        if count == 0:
-            unique.append(clean_name)
-        else:
-            unique.append(f"{clean_name}_{count}")
-        seen[clean_name] = count + 1
+        base = clean_feature_name(name)
+        candidate = base
+        count = next_suffix.get(base, 1)
+        while candidate in used:
+            candidate = f"{base}_{count}"
+            count += 1
+        next_suffix[base] = count
+        used.add(candidate)
+        unique.append(candidate)
     return unique
 
 
@@ -106,6 +109,8 @@ def normalize_columns(df: pd.DataFrame) -> pd.DataFrame:
     """컬럼명 앞뒤 공백을 제거해 병합 오류를 줄입니다."""
     df = df.copy()
     df.columns = [str(c).strip() for c in df.columns]
+    if df.columns.duplicated().any():
+        raise ValueError("Duplicate column name after normalization")
     return df
 
 
@@ -150,7 +155,9 @@ def standardize_key_frame(df: pd.DataFrame) -> pd.DataFrame:
     df = normalize_columns(df)
     df["subject_id"] = df["subject_id"].astype("string")
     df["lifelog_date"] = pd.to_datetime(df["lifelog_date"], errors="coerce").dt.strftime("%Y-%m-%d")
-    return df.dropna(subset=KEY_COLS)
+    if df[KEY_COLS].isna().any().any() or df["subject_id"].str.strip().eq("").any():
+        raise ValueError("Invalid or missing subject/date key in requested rows")
+    return df
 
 
 def find_missing_feature_keys(features: pd.DataFrame, keys: pd.DataFrame) -> pd.DataFrame:
