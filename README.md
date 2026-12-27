@@ -44,6 +44,15 @@ the expected local-only file structure and access conditions.
 
 ## Methodology
 
+```mermaid
+flowchart LR
+  A["12 sensor logs<br/>parquet"] --> B["Features per<br/>subject and day"]
+  B --> C["Hold out the last 20%<br/>of days per subject"]
+  C --> D["One LightGBM<br/>per target, 7 targets"]
+  D --> E["Refit on all<br/>training data"]
+  E --> F["Probabilities and<br/>submission file"]
+```
+
 The public code is a modular LightGBM pipeline with feature construction,
 preprocessing, subject-aware forward validation, per-target training, and
 inference. Probability calibration is currently disabled because the previous
@@ -56,6 +65,11 @@ out-of-fold or separate chronological calibration holdout is implemented.
 
 Individual participation. Model experiments, validation choices, submission selection,
 and post-competition analysis were conducted by Seokjun Lee.
+
+Codex was used during the competition to write and revise code, help run experiments,
+combine candidates, interpret results, and draft documents. Goals, experiment direction,
+and submission choices were decided by the author. Claude was also used to organize the
+repository afterwards.
 
 ## Public materials
 
@@ -115,6 +129,12 @@ The full reflection is in
 ## Presentation
 
 No verified final presentation was located. No paper exists for this competition project.
+
+## License and reuse
+
+No open-source license is assigned. Please ask before reusing the code. Rights to the
+competition materials and third-party libraries are described in
+[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
 
 ## Repository structure
 
