@@ -11,11 +11,13 @@
 > from the actual competition submission and is not evidence that it generated
 > either leaderboard score.
 
+> **Validation retrospective:** Records document candidate selection using Public scores and an attempted label-inference experiment. Historical ranks are retained for transparency, not as evidence of generalization, an award, or compliance. No organizer determination has been verified. See the [competition rules](https://dacon.io/competitions/official/236690/overview/rules).
+
 ## Evidence at a Glance
 
 | Claim | Evidence and boundary |
 |---|---|
-| Competition outcome | Public **1st / 0.50143**; Final Private **118th / 409 · 0.59183** on the [official leaderboard](https://www.dacon.io/competitions/official/236690/leaderboard) |
+| Competition outcome | Public 1st / 0.50143; Final Private 118th / 409 · 0.59183 (historical records, not achievements) on the [official leaderboard](https://www.dacon.io/competitions/official/236690/leaderboard) |
 | Public code | A reviewed, modular **portfolio refactor**, not the confirmed final-submission code |
 | Repeatable here | Syntax, imports, configuration loading, and structural smoke checks |
 | Not established here | An end-to-end official-data run or reproduction of either leaderboard score |
